@@ -91,7 +91,8 @@ def classify_transaction(description, amount):
         "THE FLOORING RESOU",
         "BOONE DISTRIBUTORS",
         "CONWAY ACE HDWE",
-        "IMECA"
+        "IMECA", "BERRY LUMBER","CONTRACTOR'S WH" ,"KELLY-MOORE PAINTS","BERCO REDWOOD",
+        "SHERWIN WILLIAMS","MEEK BLDG","VULCAN CALMAT","9594 CED"
     ]
     if amount < 0 and any(construct in desc for construct in construction):
         return "Materials"
@@ -103,6 +104,9 @@ def classify_transaction(description, amount):
         "ORANGE COUNTY UTIL",
         "OUC",
         "KISSIMMEE UTILITY",
+        "SAC CNTY WST","CITYOFSAC-UTILITIES","SACRAMENTO MUNICIPAL","SACRAMENTO RECYCLING","WILL ELECTRIC SUPPLY"
+
+
     ]
     if amount < 0 and any(utili in desc for utili in utilities):
         return "Utilities"
@@ -117,7 +121,7 @@ def classify_transaction(description, amount):
         "DOLLAR TREE",
         "DOLLARTRE",
         "DOLLAR GENERAL",
-        "DOLLAR TR",
+        "DOLLAR TR","ACE HDWE"
     ]
     if amount < 0 and any(supplies1 in desc for supplies1 in supplies):
         return "Supplies"
@@ -126,7 +130,7 @@ def classify_transaction(description, amount):
     if amount < 0 and any(Mortgage1 in desc for Mortgage1 in Mortgage):
         return "Mortgage"
 
-    Rent = ["RENT","BELL-B1940OP"]
+    Rent = ["RENT","BELL-B1940OP","PROVENCE AT"]
     if amount < 0 and any(Rent1 in desc for Rent1 in Rent):
         return "Rent"
 
@@ -153,7 +157,7 @@ def classify_transaction(description, amount):
     if amount < 0 and any(Tools1 in desc for Tools1 in Tools):
         return "Tools"
 
-    Travel = ["AEROPUERTO", "CAR LEASE", "EUROPCAR", "MCO"]
+    Travel = ["AEROPUERTO", "CAR LEASE", "EUROPCAR", "MCO","AMERICAN AIR","DELTA AIR","PRICELN","ALLIANZ TRAVEL INS"]
     if amount < 0 and any(Travel1 in desc for Travel1 in Travel):
         return "Travel"
 
@@ -165,7 +169,8 @@ def classify_transaction(description, amount):
         "IKEA",
         "HOBBYLOBB",
         "AMERICAN SIGNATURE",
-        "IPOSTAL", "MULTIBOXES GRANOLLERS", "FREEUP STORAG","EBAY"
+        "IPOSTAL", "MULTIBOXES GRANOLLERS", "FREEUP STORAG","EBAY",
+        "BEST BUY","AMERICAN FREIGHT"
     ]
     if amount < 0 and any(office in desc for office in Office_expense):
         return "Office Expense"
@@ -180,13 +185,21 @@ def classify_transaction(description, amount):
     if amount < 0 and any(Postage1 in desc for Postage1 in Postage):
         return "Postage"
 
+    Printing = [
+        "OV COPY INC",
+
+
+    ]
+    if amount < 0 and any(Printing1 in desc for Printing1 in Printing):
+        return "Printing"
+
 
 
     Subscriptions = ["NETFLIX", "SPOTIFY", "APPLE.COM", "WMT PLUS", "GROUPON", "WHEREBY","APPLE COM"]
     if amount < 0 and any(subscript in desc for subscript in Subscriptions):
         return "Dues and Subscriptions"
 
-    Software = ["SEQUOIA CPE"]
+    Software = ["SEQUOIA CPE","AVETTA"]
     if amount < 0 and any(Software1 in desc for Software1 in Software):
         return "Software"
 
@@ -222,7 +235,7 @@ def classify_transaction(description, amount):
         return "Parking"
 
     Insurance = ["GEICO", "STATE FARM", "PROGRESSIVE", "FRANKCRUM", "WILLIAMS & STAZZ", "IPFS", "KEMPER AUTO", "PROG AMERICAN",
-                 "PROG SELECT INS"
+                 "PROG SELECT INS","THREE INSURANCE","AAA INSURANCE", "BIBERK INSURANCE"
                  ]
     if amount < 0 and any(insurance1 in desc for insurance1 in Insurance):
         return "Insurance"
@@ -256,7 +269,9 @@ def classify_transaction(description, amount):
         "MANNYS", "AZTECA DORO", "BJ'S RESTAURANTS", "THE LIBRARY MADRID", "BACARI",
         "PESCADERIA LA CEN", "PICCOLO PARADISO", "IL FORNAIO", "CELICIOSO",
         "LA MONTERIA", "PORTA VIA", "SOUTH BEVERLY", "VIA ALLORO", "SUGARFISH","SUSHI KATANA",
-        "MI LLANO STEAK HOUSE","PRONTO AMORE","OLEARYS TIKI BAR","PORT 27- PIZZA"
+        "MI LLANO STEAK HOUSE","PRONTO AMORE","OLEARYS TIKI BAR","PORT 27- PIZZA","BWW",
+        "SHEILA B'Z","SHIRASONI JAPANESE REST","YUE HUANG RESTAURANT","TEXAS ROADHOUSE","PETE'S RESTAURANT","CHEESECAKE",
+        "NENAS MEXICAN CUISINE","TACOS EL JALISCIENCE"
 
     ]
     if amount < 0 and any(rest in desc for rest in restaurants):
@@ -266,7 +281,7 @@ def classify_transaction(description, amount):
         "CAPITAL ONE", "AMERICAN EXPRESS", "DISCOVER E-PAYMENT", "CREDIT ONE",
         "BK OF AMER", "VISA", "CONCORA CREDIT PAYMENT",
         "CONCORA CREDIT ORIG", "APPLECARD", "U.S. BANK", "AMERICA CREDIT CARD PAYMENT",
-        "AMERICA BUSINESS CARD BILL PAYMENT", "PAYMENT TO CRD","DISCOVER"
+        "AMERICA BUSINESS CARD BILL PAYMENT", "PAYMENT TO CRD","DISCOVER","SYNCB PAYMENT","MERRICK BANK"
     ]
     if amount < 0 and any(creditcard1 in desc for creditcard1 in creditcards):
         return "Credit Cards"
@@ -275,11 +290,11 @@ def classify_transaction(description, amount):
     if amount < 0 and any(internet1 in desc for internet1 in Internet):
         return "Internet"
 
-    Telephone = ["PHONE", "US MOBILE"]
+    Telephone = ["PHONE", "US MOBILE","VERIZON","VZWRLSS"]
     if amount < 0 and any(Telephone1 in desc for Telephone1 in Telephone):
         return "Telephone"
 
-    Legal = ["LEGAL","USCIS"]
+    Legal = ["LEGAL","USCIS","BUSINESS SAVING ZONE"]
     if amount < 0 and any(Legal1 in desc for Legal1 in Legal):
         return "Legal and Professional Fees"
 
@@ -291,16 +306,22 @@ def classify_transaction(description, amount):
     if amount < 0 and any(PayrollFees1 in desc for PayrollFees1 in PayrollFees):
         return "Payroll Fees"
 
-    License = ["CINELYTIC RIGHTS","VEHICLE TAG RENEW","OSECOLA TAX","SUNBIZ"]
+    License = ["CINELYTIC RIGHTS","VEHICLE TAG RENEW","OSECOLA TAX","SUNBIZ","CONTRACTORS INTELLIGE","DMV"]
     if amount < 0 and any(License1 in desc for License1 in License):
         return "Licenses and Permits"
+
+    Continuing_Education = ["ALLIED SCHOOL"]
+    if amount < 0 and any(Continuing_Education1 in desc for Continuing_Education1 in Continuing_Education):
+        return "Continuing Education"
+
+
 
     meal_store = [
         "COSTCO", "PUBLIX", "BRAVO", "MEAT EMPORIUM", "WAL-MART", "WALMART","INSTACART",
         "SAMSCLUB", "SAMS CLUB", "LA LECHONERA", "PRESIDENT 7635",
         "PRESIDENTE SPRMRKT", "POLLO", "TACO BELL", "CAFE DEL HIDALGO",
         "MARCOS PIZZA", "ARGENTINIAN BAKERY", "MECATOS BAKERY", "BURGER KING",
-        "UBER *EATS", "UBER * EATS", "WM SUPERC", "CHUCK E CHEESE",
+        "UBER *EATS", "UBER * EATS", "DOORDASH","WM SUPERC", "CHUCK E CHEESE",
         "THE FRESH MARKET", "MI BANDERA SUPERMA", "EL CAFETAL", "TARGET",
         "MALL MART", "STARBUCKS", "TWISTEE TREAT", "HAAGEN DAZS",
         "BOKATTO CREPERIE", "ROLLING BREAD", "EL PERRERO", "WDW MAIN ST. BAKER",
@@ -313,7 +334,8 @@ def classify_transaction(description, amount):
         "HERBOLARIO NAVARR ZAPATA", "SSR CASTELLO-GOYA MADRID", "COMERCIALIZADORA VILLANUEVA",
         "VIANDAS DE JULIAN", "WHOLEFDS", "SPROUTS FARMER", "EXPVILLANUEVA",
         "NAIF VILLANUEVA", "SIMPLY ALCALA","FORTUNA BAKERY","SHAKE SHACK", "CRACKER BARREL",
-        "RED ROBIN","NATURISSIMO","LOTUS BLOSSOM CAFE"
+        "RED ROBIN","NATURISSIMO","LOTUS BLOSSOM CAFE","BONCHON", "MAS FUEGO SACRAMENTO","IN-N-OUT",
+
     ]
     if amount < 0 and any(store in desc for store in meal_store):
         return "Meals"
@@ -327,7 +349,7 @@ def classify_transaction(description, amount):
         "WEEDWORKS", "ENTRADAS EVENTOS MADRID", "CERVECERIA EL DIA MADRID",
         "PICALAGARTOS MADRID", "CINES RENOIR", "DON JUEGO Y DON", "SEMINOLE FEED",
         "SOHO HOUSE", "CIUDAD BOSQUE","WONDERLAND GIFT","STUDIO MOVIE","HARD ROCK BET","FIVE BELOW","CINEPOLIS",
-        "GAMETIME","ORLANDO SCIENCE CENTER"
+        "GAMETIME","ORLANDO SCIENCE CENTER","BREWS STREET GASTROP"
     ]
     if amount < 0 and any(entertain in desc for entertain in entertainment):
         return "Entertainment"
@@ -342,7 +364,7 @@ def classify_transaction(description, amount):
 
     lodging = [
         "THE ELSER HOTEL", "LOEWS HOTELS HARD", "MARRIOTT", "WESTGATE",
-        "HOTEL VILLANUEV", "SIXTY BEVERLY HIL", "THE MAYBOURNE","AIRBNB"
+        "HOTEL VILLANUEV", "SIXTY BEVERLY HIL", "THE MAYBOURNE","AIRBNB","EMBASSY SUITES","HILTON GARDEN INN"
     ]
     if amount < 0 and any(hotel in desc for hotel in lodging):
         return "Lodging"
@@ -350,10 +372,24 @@ def classify_transaction(description, amount):
     automotive = [
         "AUTOZONE", "REBEL#", "KING TIRE", "MISTER CAR WASH", "ADVANCE AUTO PA",
         "FIRESTONE", "O TOWN USED TIRES", "BIG DANS CAR WASH", "WATERS CW",
-        "VIOC","CAR WASH","MODWASH"
+        "VIOC","CAR WASH","MODWASH","PREMIER OIL CHANGE","O'REILLY","AMERICAS-TIRE","WEATHERTECH"
     ]
     if amount < 0 and any(autoexpense in desc for autoexpense in automotive):
         return "Auto Expense"
+
+    Repairs_and_Maintenance = [
+        "CENTRAL VALLEY AIRC"
+    ]
+    if amount < 0 and any(Repairs_and_Maintenance1 in desc for Repairs_and_Maintenance1 in Repairs_and_Maintenance):
+        return "Repairs and Maintenance"
+
+    Waste_Fees = [
+        "PUBLIC WORKS"
+    ]
+    if amount < 0 and any(Waste_Fees1 in desc for Waste_Fees1 in Waste_Fees):
+        return "Waste Fees"
+
+
 
     Auto_Loans = ["TOYOTA", "NISSAN","WF"]
     if amount < 0 and any(Auto_Loans1 in desc for Auto_Loans1 in Auto_Loans):
@@ -388,24 +424,37 @@ def classify_transaction(description, amount):
         "NEWBORN PHOTOS", "GUITAR CENTER", "UP IN SMOKE", "GARDEN BROS CIRCUS",
         "CHAMPS",
         "HELPING HAND", "CARDINAL NEWMAN", "MONTESSORI SCHOOL","SCHOLASTIC","WESTSIDE K-8-STORE",
-        "MLT (SCHOOL)"
+        "MLT (SCHOOL)","PHOENIX ZOO"
 
 
     ]
     if amount < 0 and any(family1 in desc for family1 in family):
         return "Personal Expense"
 
+
+    Donations = [
+        "REAL LIFE CHURCH"
+
+
+    ]
+    if amount < 0 and any(Donations1 in desc for Donations1 in Donations):
+        return "Donations"
+
+
+
+
     fuel_stations = [
         "7-ELEVEN", "SHELL", "EXXON", "MOBIL", "BP", "CHEVRON", "CIRCLE K",
         "SUNOCO", "WAWA", "RACETRAC", "SPEEDWAY", "VALERO", "MARATHON", "PILOT",
         "FLYING J", "CASEY'S", "QUIKTRIP", "SHEETZ", "MURPHY", "COSTCO GAS",
-        "SAM'S CLUB", "CITGO", "JJ PETROLEUM", "LOVE'S", "E. S. GOYA MADRID"
+        "SAM'S CLUB", "CITGO", "JJ PETROLEUM", "LOVE'S", "E. S. GOYA MADRID","SAFEWAY FUEL","ARCO",
+        "SAFEWAY"
     ]
     if amount < 0 and any(station in desc for station in fuel_stations):
         return "Fuel"
 
     clothing_store = [
-        "ROSS", "MARSHALLS", "BURLINGTON", "MICHAELS STORES", "DONATO", "ECOALF"
+        "ROSS", "MARSHALLS", "BURLINGTON", "MICHAELS STORES", "DONATO", "ECOALF","NIKEPOS","OLD NAVY"
     ]
     if amount < 0 and any(cloth in desc for cloth in clothing_store):
         return "Uniforms"
@@ -600,6 +649,18 @@ def extract_wells_fargo(pdf_path):
                 continue
 
             header_top = date_header["top"]
+
+            # Dynamically locate column x-positions from the table header row
+            dep_x_right = 455.0
+            wd_x_right = 515.0
+            for word in words:
+                if abs(word["top"] - header_top) <= 12:
+                    t = word["text"].strip().upper()
+                    if "DEPOSITS" in t or "CREDITS" in t or "DEPÓSITOS" in t:
+                        dep_x_right = word["x1"] + 5
+                    elif "WITHDRAWALS" in t or "DEBITS" in t or "RETIROS" in t:
+                        wd_x_right = word["x1"] + 5
+
             rows_by_top = {}
             for word in words:
                 if word["top"] < header_top:
@@ -638,11 +699,9 @@ def extract_wells_fargo(pdf_path):
                 for word in row_words:
                     x = word["x0"]
                     text = word["text"].strip()
-                    if date_word and word["text"].strip() == date_word["text"].strip() and abs(word["x0"] - date_word["x0"]) < 1:
+                    if date_word and text == date_word["text"].strip() and abs(x - date_word["x0"]) < 1:
                         continue
-                    if x < 140:
-                        continue
-                    if 140 <= x < 390:
+                    if 140 <= x < 380:
                         description_parts.append(text)
 
                 if description_parts:
@@ -652,8 +711,10 @@ def extract_wells_fargo(pdf_path):
                             current_transaction["description"] += " "
                         current_transaction["description"] += description_text
 
+                # Extract amounts using right-aligned column edges (x1) and ignore Ending Daily Balance
                 for word in row_words:
-                    x = word["x0"]
+                    x0 = word["x0"]
+                    x1 = word["x1"]
                     text = word["text"].strip()
                     clean_amount = text.replace("$", "").replace(",", "").strip()
                     if not re.fullmatch(r"\d+(?:\.\d{2})", clean_amount):
@@ -663,14 +724,15 @@ def extract_wells_fargo(pdf_path):
                     except ValueError:
                         continue
 
-                    if 390 <= x < 465:
+                    if 380 <= x0 and x1 <= dep_x_right:
                         current_transaction["amount"] = value
-                    elif 465 <= x < 535:
+                    elif dep_x_right < x0 and x1 <= wd_x_right:
                         current_transaction["amount"] = -value
 
             if current_transaction is not None:
                 finalize_wf_transaction(current_transaction, rows, statement_year)
     return rows
+
 
 
 def finalize_wf_transaction(transaction, rows, year):
